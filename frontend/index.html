@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gym Membership Frontend</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Gym Membership Portal</h1>
+      <p>A minimal frontend for the Gym Membership Management API.</p>
+    </header>
+
+    <main>
+      <section class="card" id="auth-card">
+        <h2>Authentication</h2>
+        <div class="two-column">
+          <div>
+            <h3>Register</h3>
+            <form id="register-form">
+              <input type="text" id="register-firstName" placeholder="First name" required />
+              <input type="text" id="register-lastName" placeholder="Last name" required />
+              <input type="email" id="register-email" placeholder="Email" required />
+              <input type="text" id="register-phone" placeholder="Phone" required />
+              <input type="password" id="register-password" placeholder="Password" required />
+              <button type="submit">Register</button>
+            </form>
+          </div>
+
+          <div>
+            <h3>Login</h3>
+            <form id="login-form">
+              <input type="email" id="login-email" placeholder="Email" required />
+              <input type="password" id="login-password" placeholder="Password" required />
+              <button type="submit">Login</button>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <section class="card" id="profile-card">
+        <h2>Profile</h2>
+        <div id="profile-info">You are not logged in.</div>
+        <button id="logout-button" class="hidden">Logout</button>
+      </section>
+
+      <section class="card" id="plans-card">
+        <h2>Membership Plans</h2>
+        <button id="load-plans">Load Plans</button>
+        <div id="plans-list">No plans loaded yet.</div>
+      </section>
+
+      <section class="card" id="subscription-card">
+        <h2>Subscribe to Plan</h2>
+        <form id="subscribe-form">
+          <label for="subscribe-planId">Plan</label>
+          <select id="subscribe-planId" required>
+            <option value="">Select a plan</option>
+          </select>
+          <label for="subscribe-paymentMethod">Payment method</label>
+          <select id="subscribe-paymentMethod" required>
+            <option value="credit_card">Credit Card</option>
+            <option value="cash">Cash</option>
+            <option value="upi">UPI</option>
+          </select>
+          <button type="submit">Subscribe</button>
+        </form>
+        <div id="subscribe-result"></div>
+      </section>
+
+      <section class="card" id="subscription-status-card">
+        <h2>Current Subscription</h2>
+        <button id="load-subscription">Load My Subscription</button>
+        <div id="subscription-status">No subscription loaded.</div>
+      </section>
+
+      <section class="card" id="message-card">
+        <h2>Messages</h2>
+        <div id="message-box">Ready.</div>
+      </section>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
